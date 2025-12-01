@@ -1,0 +1,5 @@
+{
+  "devDependencies": {
+    "@kazumatu981/markdown-it-fontawesome": "^1.0.4"
+  }
+}

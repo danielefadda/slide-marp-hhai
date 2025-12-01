@@ -1,0 +1,559 @@
+/* @theme gumroad */
+
+@import 'default';
+
+:root {
+  /* Palette colori Gumroad-inspired */
+  --gum-black: #000000;
+  --gum-white: #FFFFFF;
+  --gum-pink: #ffa690;
+  --gum-pink-light: #FFB8F1;
+  --gum-pink-dark: #E651CC;
+  --gum-gray-dark: #1A1A1A;
+  --gum-gray-medium: #4A4A4A;
+  --gum-gray-light: #F5F5F5;
+  --gum-gray-border: #E0E0E0;
+  --gum-success: rgba(35, 160, 148,1);
+  --gum-warning: rgba(255,201,0,1);
+  --gum-alternative: rgb(144, 168, 237);
+  
+  /* Shadows */
+  --gum-shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+  --gum-shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+  --gum-shadow-lg: 0 10px 20px rgba(0,0,0,0.15);
+  --gum-shadow-pink: 0 4px 14px 0 rgba(255,144,232,0.4);
+  
+  font-size: 26px;
+  line-height: 1.6;
+}
+
+/* Font imports - using system fonts for clean look */
+section {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--gum-white);
+  color: var(--gum-black);
+  padding: 80px 100px;
+}
+
+/* Headers */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 20px 0;
+}
+
+h1 {
+  font-size: 3rem;
+  line-height: 1.1;
+  color: var(--gum-black);
+}
+
+h2 {
+  font-size: 2.2rem;
+  line-height: 1.2;
+  color: var(--gum-gray-dark);
+}
+
+h3 {
+  font-size: 1.6rem;
+  line-height: 1.3;
+  color: var(--gum-gray-medium);
+}
+
+/* Text styles */
+p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--gum-gray-dark);
+  margin-bottom: 20px;
+}
+
+strong {
+  font-weight: 700;
+  color: var(--gum-black);
+}
+
+em {
+  font-style: normal;
+  color: var(--gum-pink);
+  font-weight: 600;
+}
+
+/* Links */
+a {
+  color: var(--gum-pink);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    color: var(--gum-pink-dark);
+    text-decoration: underline;
+  }
+}
+
+/* Code blocks */
+code {
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+  background-color: var(--gum-gray-light);
+  color: var(--gum-gray-dark);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.9em;
+}
+
+pre code {
+  display: block;
+  padding: 24px;
+  background-color: var(--gum-gray-dark);
+  color: var(--gum-white);
+  border-radius: 12px;
+  overflow-x: auto;
+  box-shadow: var(--gum-shadow-md);
+}
+
+/* Lists */
+ul, ol {
+  margin: 20px 0;
+  padding-left: 30px;
+}
+
+li {
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 30px 0;
+  background-color: var(--gum-white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--gum-shadow-sm);
+}
+
+th {
+  background-color: var(--gum-gray-light);
+  color: var(--gum-black);
+  padding: 16px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+td {
+  padding: 16px;
+  border-bottom: 1px solid var(--gum-gray-border);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* Page numbers */
+section::after {
+  content: attr(data-marpit-pagination);
+  position: absolute;
+  bottom: 30px;
+  right: 50px;
+  font-size: 0.9rem;
+  color: var(--gum-gray-medium);
+  font-weight: 500;
+}
+
+/* Title slide */
+section.hero {
+  background-color: var(--gum-black);
+  color: var(--gum-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  
+  h1 {
+    color: var(--gum-white);
+    font-size: 4.5rem;
+    margin-bottom: 20px;
+    font-weight: 900;
+  }
+  
+  h2 {
+    color: var(--gum-pink);
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 40px;
+  }
+  
+  p {
+    color: var(--gum-gray-light);
+    font-size: 1.2rem;
+  }
+  strong {
+    color: var(--gum-white);
+  }
+}
+
+section.hero::after {
+  color: var(--gum-gray-medium);
+}
+
+/* Feature slide */
+section.feature {
+  background: linear-gradient(135deg, var(--gum-pink-light) 0%, var(--gum-pink) 100%);
+  color: var(--gum-white);
+  
+  h1, h2, h3, p {
+    color: var(--gum-black);
+  }
+}
+
+/* Minimal slide */
+section.minimal {
+  background-color: var(--gum-gray-light);
+  
+  h1 {
+    text-align: center;
+    margin-top: 30%;
+  }
+}
+
+/* Two columns */
+section.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* Cards grid */
+section.cards {
+  background-color: var(--gum-alternative);
+  .card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+  }
+  
+  .card {
+    background-color: var(--gum-white);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: var(--gum-shadow-sm);
+    transition: all 0.3s ease;
+    border: 1px solid var(--gum-gray-border);
+    
+    &:hover {
+      box-shadow: var(--gum-shadow-lg);
+      transform: translateY(-4px);
+    }
+    
+    h3 {
+      color: var(--gum-pink);
+      margin-bottom: 15px;
+    }
+  }
+}
+
+/* Button styles */
+.button {
+  display: inline-block;
+  background-color: var(--gum-black);
+  color: var(--gum-white);
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  box-shadow: var(--gum-shadow-sm);
+  
+  &:hover {
+    background-color: var(--gum-gray-dark);
+    box-shadow: var(--gum-shadow-md);
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+}
+
+.button-pink {
+  background-color: var(--gum-pink);
+  
+  &:hover {
+    background-color: var(--gum-pink-dark);
+    box-shadow: var(--gum-shadow-pink);
+  }
+}
+
+/* Accent elements */
+.highlight {
+  background-color: var(--gum-pink);
+  color: var(--gum-white);
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.badge {
+  background-color: var(--gum-gray-light);
+  color: var(--gum-gray-dark);
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: inline-block;
+  margin: 0 4px;
+}
+
+.badge-pink {
+  background-color: var(--gum-pink-light);
+  color: var(--gum-pink-dark);
+}
+
+/* Stats/Metrics */
+.stat {
+  text-align: center;
+  
+  .stat-number {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--gum-pink);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  
+  .stat-label {
+    font-size: 1rem;
+    color: var(--gum-gray-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+}
+
+/* Image styles */
+img {
+  border-radius: 12px;
+  box-shadow: var(--gum-shadow-md);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--gum-pink) 0%, var(--gum-pink-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Dark variant */
+section.dark {
+  background-color: var(--gum-gray-dark);
+  color: var(--gum-white);
+  
+  h1, h2, h3, p {
+    color: var(--gum-white);
+  }
+  
+  .badge {
+    background-color: var(--gum-gray-medium);
+    color: var(--gum-white);
+  }
+
+  strong {
+    color: var(--gum-white);
+  }
+}
+
+/* Clean list */
+.clean-list {
+  list-style: none;
+  padding-left: 0;
+  
+  li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--gum-gray-border);
+    
+    &:last-child {
+      border-bottom: none;
+    }
+    
+    &:before {
+      content: "→";
+      color: var(--gum-pink);
+      font-weight: 700;
+      margin-right: 10px;
+    }
+  }
+}
+
+/* Pricing table */
+.pricing-table {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-top: 40px;
+  
+  .pricing-card {
+    background-color: var(--gum-white);
+    border: 2px solid var(--gum-gray-border);
+    border-radius: 16px;
+    padding: 40px 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+    
+    &.featured {
+      border-color: var(--gum-pink);
+      transform: scale(1.05);
+      box-shadow: var(--gum-shadow-pink);
+    }
+    
+    h3 {
+      font-size: 1.2rem;
+      color: var(--gum-black);
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 0.7rem;
+      color: var(--gum-gray-medium);
+      margin-bottom: 20px;
+    }
+    
+    .price {
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--gum-pink);
+      margin-bottom: 30px;
+    }
+  }
+}
+
+// Grid images
+.grid-images {
+  display: grid;
+  grid: repeat(5, 170px) / repeat(8, 170px);
+  gap: 20px;
+  margin-top: 40px;
+  justify-content: center;
+  align-items: center;
+}
+
+.grid-images img {
+  width: auto;
+  height: auto;
+  max-width: 110px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+// Grid images
+.grid-sponsors {
+  display: grid;
+  grid: repeat(2, 180px) / repeat(2, 180px);
+  gap: 60px;
+  margin-top: 40px;
+  justify-content: center;
+  align-items: center;
+  background: white;
+}
+
+.grid-sponsors img {
+  height: 300px;
+  width: auto;
+  max-width: 160px;
+  max-height: 160px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: white;
+  padding:20px;
+}
+
+
+/* Two columns */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* tabele section */
+
+/* Tabelle compatte */
+section.table {
+
+table {
+  border-collapse: collapse;
+  margin: 20px 0;
+  background-color: transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--gum-shadow-sm);
+  font-size: 0.7rem;
+}
+
+th {
+  background-color: var(--gum-gray-light);
+  color: var(--gum-black);
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--gum-gray-border);
+}
+
+td {
+  padding: 6px 12px;
+  color: var(--gum-black);
+  border-bottom: 1px solid var(--gum-gray-border);
+  line-height: 1.4;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* Variante ancora più compatta se necessario */
+table.extra-compact {
+  font-size: 0.8rem;
+}
+
+table.extra-compact th {
+  padding: 6px 10px;
+  font-size: 0.75rem;
+}
+
+table.extra-compact td {
+  padding: 4px 10px;
+}
+
+/* Alternativa senza bordi arrotondati per look più pulito */
+table.clean {
+  border-radius: 0;
+  box-shadow: none;
+  border: 1px solid var(--gum-gray-border);
+}
+
+/* Per forzare il testo nero anche nei temi scuri */
+table td,
+table th,
+section.dark table td,
+section.dark table th {
+  color: var(--gum-black) !important;
+}
+
+/* Stile alternato per le righe (opzionale) */
+table.striped tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+table.striped tr:nth-child(even) td {
+  color: var(--gum-black);
+}
+
+}

@@ -1,0 +1,307 @@
+/* @theme yolo */
+
+@import 'default';
+
+:root {
+  /* Palette colori principale */
+  --yolo-magenta: #FF00FF;
+  --yolo-yellow: #FFFF00;
+  --yolo-cyan: #00FFFF;
+  --yolo-lime: #00FF00;
+  --yolo-orange: #FFA500;
+  --yolo-black: #000000;
+  --yolo-white: #FFFFFF;
+  --yolo-pink: #FF69B4;
+  
+  /* Font sizes */
+  font-size: 28px;
+  line-height: 1.5;
+}
+
+/* Font imports */
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+}
+
+/* Base section styling */
+section {
+  font-family: 'Arial', 'Helvetica', sans-serif;
+  background-color: var(--yolo-white);
+  color: var(--yolo-black);
+  padding: 80px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* Headers */
+h1, h2, h3 {
+  font-family: 'Bebas Neue', 'Arial Black', sans-serif;
+  text-transform: uppercase;
+  margin: 0 0 30px 0;
+}
+
+h1 {
+  font-size: 3.5rem;
+  color: var(--yolo-magenta);
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+}
+
+h2 {
+  font-size: 2.5rem;
+  color: var(--yolo-black);
+  background-color: var(--yolo-yellow);
+  padding: 10px 20px;
+  display: inline-block;
+}
+
+h3 {
+  font-size: 1.8rem;
+  color: var(--yolo-magenta);
+}
+
+/* Paragraph styling */
+p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+/* Links */
+a {
+  color: var(--yolo-magenta);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* Code blocks */
+code {
+  font-family: 'Courier New', monospace;
+  background-color: var(--yolo-black);
+  color: var(--yolo-lime);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+pre code {
+  display: block;
+  padding: 20px;
+  overflow-x: auto;
+}
+
+/* Lists */
+ul, ol {
+  margin-left: 30px;
+  margin-bottom: 20px;
+}
+
+li {
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+th {
+  background-color: var(--yolo-magenta);
+  color: var(--yolo-white);
+  padding: 15px;
+  text-align: left;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 2px solid var(--yolo-black);
+}
+
+/* Page numbers */
+section::after {
+  content: attr(data-marpit-pagination);
+  position: absolute;
+  bottom: 20px;
+  right: 30px;
+  font-size: 1rem;
+  color: var(--yolo-black);
+  background-color: var(--yolo-yellow);
+  padding: 5px 15px;
+  font-weight: bold;
+}
+
+/* Title slide */
+section.title {
+  background-color: var(--yolo-magenta);
+  color: var(--yolo-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  
+  h1 {
+    color: var(--yolo-white);
+    font-size: 5rem;
+    text-shadow: 4px 4px 0px var(--yolo-black);
+  }
+  
+  h2 {
+    background-color: var(--yolo-black);
+    color: var(--yolo-yellow);
+    margin-top: 30px;
+  }
+}
+
+section.title::after {
+  display: none;
+}
+
+/* Color variants */
+section.yellow {
+  background-color: var(--yolo-yellow);
+}
+
+section.cyan {
+  background-color: var(--yolo-cyan);
+}
+
+section.lime {
+  background-color: var(--yolo-lime);
+  
+  h1, h2, h3 {
+    color: var(--yolo-black);
+  }
+}
+
+/* Two columns layout */
+section.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+section.columns-weighted {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+}
+
+/* Image grid layout */
+section.image-grid {
+  h1 {
+    grid-column: 1 / -1;
+  }
+  
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  
+  img {
+    width: 100%;
+    height: auto;
+    border: 5px solid var(--yolo-black);
+  }
+}
+
+/* Full image slide */
+section.full-image {
+  padding: 0;
+  background-size: cover;
+  background-position: center;
+  
+  h1, h2 {
+    position: absolute;
+    bottom: 50px;
+    left: 50px;
+    background-color: var(--yolo-magenta);
+    color: var(--yolo-white);
+    padding: 20px 40px;
+    box-shadow: 5px 5px 0px var(--yolo-black);
+  }
+}
+
+/* Data visualization */
+section.data-viz {
+  .highlight {
+    background-color: var(--yolo-yellow);
+    padding: 2px 8px;
+    font-weight: bold;
+  }
+  
+  .metric {
+    font-size: 3rem;
+    color: var(--yolo-magenta);
+    font-weight: bold;
+  }
+}
+
+/* Logo detection boxes */
+.logo-box {
+  position: relative;
+  display: inline-block;
+  
+  .detection {
+    position: absolute;
+    border: 3px solid var(--yolo-magenta);
+    background-color: rgba(255, 0, 255, 0.2);
+    
+    .confidence {
+      position: absolute;
+      top: -25px;
+      left: 0;
+      background-color: var(--yolo-magenta);
+      color: var(--yolo-white);
+      padding: 2px 8px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+  }
+}
+
+/* Emphasis classes */
+.big {
+  font-size: 2rem !important;
+  font-weight: bold;
+}
+
+.huge {
+  font-size: 4rem !important;
+  font-weight: bold;
+  color: var(--yolo-magenta);
+}
+
+.highlight-pink {
+  background-color: var(--yolo-pink);
+  color: var(--yolo-white);
+  padding: 5px 15px;
+}
+
+.highlight-yellow {
+  background-color: var(--yolo-yellow);
+  color: var(--yolo-black);
+  padding: 5px 15px;
+}
+
+/* Results table styling */
+.results-table {
+  background-color: var(--yolo-black);
+  color: var(--yolo-white);
+  
+  th {
+    background-color: var(--yolo-yellow);
+    color: var(--yolo-black);
+  }
+  
+  .best-result {
+    background-color: var(--yolo-lime);
+    color: var(--yolo-black);
+    font-weight: bold;
+  }
+}

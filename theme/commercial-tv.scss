@@ -1,0 +1,383 @@
+/* @theme commercial-tv */
+
+@import 'default';
+
+
+:root {
+  font-size: 24px;
+  /*  font-size: 35px; for slides with bigger fonts or 24 for normal one */
+  line-height: 1.4rem;
+}
+
+*,
+::after,
+::before {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: white;
+}
+
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  src: url('../assets/fonts/IBM_Plex_Sans/IBMPlexSans-VariableFont_wdth\,wght.ttf');
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  src: url('../assets/fonts/IBM_Plex_Sans/IBMPlexSans-Italic-VariableFont_wdth\,wght.ttf');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  src: url('../assets/fonts/IBM_Plex_Mono/IBMPlexMono-Regular.ttf');
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 700;
+  src: url('../assets/fonts/IBM_Plex_Mono/IBMPlexMono-Bold.ttf');
+}
+
+section {
+  font-family: 'IBM Plex Sans', sans-serif !important;
+}
+
+/* Custom styles for basic tags */
+hr {
+  border-top: 1px solid var(--sbdmain2);
+  background-color: transparent;
+}
+
+/** Page numbers **/
+section::after {
+  font-size: 1.2rem;
+  color: var(--sbdgrey);
+  position: absolute;
+  padding-left: inherit;
+  left: 0;
+  content: attr(data-marpit-pagination) ' / ' attr(data-marpit-pagination-total);
+}
+
+/* Main content (section) */
+section {
+  margin: 0;
+  _padding: 100px 7%;
+  padding: 1rem 2rem;
+  background-size: contain;
+  align-content: normal;
+}
+
+/*****************/
+/***** Fonts *****/
+/*****************/
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {}
+
+a {
+  color: var(--sbdblack) !important;
+  text-decoration: underline;
+}
+
+p {
+  font-size: 1rem !important;
+}
+
+.small-text {
+  font-size: 0.75em !important;
+}
+
+.caption {
+  margin-top: 1rem;
+  font-size: 0.6em;
+  line-height: 0.6rem !important;
+}
+
+
+/** Font colors **/
+h1,
+h2,
+h3,
+h4,
+h5 {
+  color: var(--sbdmain) !important;
+  font-weight: bold;
+}
+
+
+code {
+  font-family: 'IBM Plex Mono';
+  /*
+  line-height: 1.5rem !important;
+  font-size: 1rem !important;
+  */
+}
+
+
+mark {
+  background-color: var(--sbdmain);
+  color: var(--sbdwhite);
+  padding: 0.2rem 0 0.1rem 0.3rem;
+}
+
+/****************/
+/**** Header ****/
+/****************/
+
+
+header {
+  color: var(--sbdwhite);
+  font-size: 0.8rem;
+  padding-left: 3rem;
+  padding-right: 3rem;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 5%;
+  background-color: var(--sbdmain2);
+}
+
+/**** Footer ****/
+
+footer {
+  right: 1rem;
+  left: auto;
+  position: absolute;
+  padding-left: inherit;
+  color: var(--sbdblack);
+  font-weight: bold;
+}
+
+footer :link {
+  color: var(--sbdblack);
+}
+
+
+/* Nascondi il numero di pagina nelle slide di sezione */
+section.title-slide::after {
+  display: none;
+}
+
+/***** Layout columns *****/
+
+.columns-1 {
+  column-count: 1;
+  padding-right: 25%;
+}
+
+.columns-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0;
+
+  &.c25-c75 {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+  }
+}
+
+.columns-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0;
+}
+
+
+/* Layout columns section layout */
+
+
+section.cover {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+
+  h1 {
+    text-transform: uppercase;
+    font-size: 2.7rem;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+  }
+
+  .authors {
+    margin-top: 2rem;
+    font-size: 1rem;
+    line-height: 1;
+
+    .author-label {
+      text-transform: uppercase;
+      font-size: 0.6rem;
+      font-weight: bold;
+    }
+
+    .author-name {
+      font-weight: bold;
+    }
+
+    .supervisor-label {
+      text-transform: uppercase;
+      font-size: 0.6rem;
+      margin-top: 1rem;
+    }
+
+  }
+
+  .university {
+    margin-top: 2rem;
+    font-size: 0.7rem;
+    line-height: 1.2;
+  }
+
+  div.cover-image {
+    display: flex;
+    align-items: center;
+  }
+
+}
+
+section.columns-1 {
+  column-count: 1;
+  padding-right: 25%;
+}
+
+section.columns-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0;
+}
+
+
+section.columns-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 0;
+}
+
+
+/****Titolo di sezione ****/
+section.title-slide h1 {
+  color: var(--sbdwhite) !important;
+
+}
+
+section.title-slide {
+
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  padding: 0;
+}
+
+section.title-slide h1 {
+  font-size: 3.5rem !important;
+  line-height: 4rem;
+  text-align: center;
+  margin: 0;
+  padding: 2rem;
+  background-color: var(--sbdmain);
+  width: auto;
+  border-radius: 0;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+section.title-slide header {
+  text-align: left;
+}
+
+/** Callout **/
+
+.callout {
+  font-size: 0.8rem;
+  background-color: #f8f9fa;
+  border-left: 4px solid #0366d6;
+  padding: 15px;
+  margin: 20px 0;
+  border-radius: 4px;
+}
+
+.kpis {
+  display: flex;
+  gap: 1rem;
+
+  .kpi-box {
+    background-image: url('assets/images/tv-shape.png');
+    background-size: cover;
+    width: 8rem;
+    height: 6rem;
+    //aspect-ratio: 4/3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1;
+    padding: 0 .5rem;
+
+    .kpi-value {
+      font-size: 2rem;
+
+      .prep {
+        font-size: 1rem;
+      }
+    }
+
+    .kpi-label {
+      font-size: 1rem;
+    }
+  }
+}
+
+.libraries {
+  position: absolute;
+  top: 1rem;
+  right: 0;
+  width: 33%;
+  border-bottom: 1px solid black;
+  padding: .75rem;
+  font-size: .75rem;
+  background-color: #efefef;
+
+  code {
+    color: white;
+    background-color: grey;
+    border-radius: 0;
+  }
+}
+
+.chart-title {
+  font-weight: 600;
+}
+
+img {
+  display: block;
+}
+
+table.material-colors {
+  border-collapse: collapse;
+  text-align: left; padding: 0;
+  font-size: .75rem;
+  th, td {
+    padding:0 .4rem;
+  }
+  th:nth-of-type(3){
+    text-align: right;
+  }
+}
